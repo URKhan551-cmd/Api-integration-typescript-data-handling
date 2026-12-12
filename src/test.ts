@@ -49,3 +49,50 @@ testRendering();
 // Contains motorcycle-card: true
 // Contains motorcycle image: true
 
+
+async function testRendering2(): Promise<void> {
+    try {
+        // Step 1: Fetch motorcycle data
+        const motorcycles = await fetchMotorcycles();
+
+        console.log("Total motorcycles:", motorcycles.length);
+
+        // Step 2: Select one motorcycle
+        const firstMotorcycle = motorcycles[0];
+
+        // Step 3: Convert motorcycle object into HTML
+        const cardHtml = renderMotorcycleCard(firstMotorcycle);
+
+        // Step 4: Inspect the generated HTML
+        console.log("\nGenerated HTML:");
+        console.log(cardHtml);
+
+        // Step 5: Check required HTML classes
+        console.log("\nTest results:");
+
+        console.log(
+            "Outer card:",
+            cardHtml.includes('class="motorcycle-card"')
+        );
+
+        console.log(
+            "Motorcycle image:",
+            cardHtml.includes('class="motorcycle-card-image"')
+        );
+
+        console.log(
+            "Motorcycle title:",
+            cardHtml.includes('class="motorcycle-card-title"')
+        );
+
+        console.log(
+            "Motorcycle price:",
+            cardHtml.includes('class="motorcycle-card-price"')
+        );
+
+    } catch (error) {
+        console.error("Rendering test failed:", error);
+    }
+}
+
+testRendering2();
