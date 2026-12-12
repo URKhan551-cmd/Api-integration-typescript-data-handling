@@ -105,3 +105,24 @@ npm install -D tsx
 
 // Then run the command again:
 npx tsx src/test.ts
+
+// The execution flow is:
+
+// fetchMotorcycles()
+
+// Gets motorcycle data from the API
+
+// motorcycles\(0\)
+
+// Selects the first motorcycle object
+
+// renderMotorcycleCard()
+
+// Converts that object into an HTML string
+
+// Generated HTML + checks
+
+// Verifies that the required classes exist
+
+// Important distinction: This test checks whether your function generates the expected HTML string. 
+// It does not yet display the motorcycle card in the browser. We'll handle actual DOM rendering in the next phase.
