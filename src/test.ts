@@ -96,3 +96,12 @@ async function testRendering2(): Promise<void> {
 }
 
 testRendering2();
+
+// Open your terminal in the project root directory and run:
+npx tsx src/test.ts
+
+// If tsx isn't installed, install it as a development dependency:
+npm install -D tsx
+
+// Then run the command again:
+npx tsx src/test.ts
